@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Outreach — Dan Bickers</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:#0d0f18;color:#e2e8f0;min-height:100vh}
+
+    /* HEADER */
+    .header{background:#12151f;border-bottom:1px solid #1e2535;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+    .header-left h1{font-size:17px;font-weight:700;color:#f1f5f9;letter-spacing:-.01em}
+    .header-left p{font-size:12px;color:#64748b;margin-top:2px}
+    .shopify-pill{background:#5c6ac4;color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.03em}
+
+    /* STATS */
+    .stats{background:#12151f;border-bottom:1px solid #1e2535;padding:10px 24px;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+    .stat{display:flex;align-items:center;gap:5px;font-size:12px}
+    .stat-label{color:#64748b}
+    .stat-val{font-weight:700;color:#f1f5f9;font-size:13px}
+    .stat-sep{color:#1e2535;font-size:16px}
+
+    /* CONTROLS */
+    .controls{padding:12px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#0d0f18;border-bottom:1px solid #1a1e2d}
+    .search{background:#12151f;border:1px solid #1e2535;color:#e2e8f0;padding:7px 13px;border-radius:7px;font-size:13px;width:300px;outline:none;transition:border-color .15s}
+    .search:focus{border-color:#5c6ac4}
+    .search::placeholder{color:#3d4b63}
+    .filters{display:flex;gap:5px}
+    .fb{background:#12151f;border:1px solid #1e2535;color:#8b9ab0;padding:5px 11px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;transition:all .15s;letter-spacing:.02em}
+    .fb:hover{border-color:#5c6ac4;color:#e2e8f0}
+    .fb.on{background:#5c6ac4;border-color:#5c6ac4;color:#fff}
+    .fb.t1.on{background:#d97706;border-color:#d97706}
+    .fb.t2.on{background:#7c3aed;border-color:#7c3aed}
+    .fb.t3.on{background:#2563eb;border-color:#2563eb}
+    .fb.t4.on{background:#059669;border-color:#059669}
+    .fb.t5.on{background:#374151;border-color:#4b5563}
+    .reset-btn{margin-left:auto;background:transparent;border:1px solid #7f1d1d;color:#fca5a5;padding:5px 11px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;transition:background .15s}
+    .reset-btn:hover{background:#7f1d1d30}
+
+    /* TABLE */
+    .tbl-wrap{overflow-x:auto;padding:16px 24px 32px}
+    table{width:100%;border-collapse:collapse;font-size:12.5px}
+    thead th{background:#12151f;padding:9px 11px;text-align:left;font-size:10px;font-weight:700;color:#4b5e7a;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #1e2535;white-space:nowrap;cursor:pointer;user-select:none;position:sticky;top:0;z-index:1}
+    thead th:hover{color:#94a3b8}
+    th.sa::after{content:' ▲';color:#5c6ac4}
+    th.sd::after{content:' ▼';color:#5c6ac4}
+    tbody tr{border-bottom:1px solid #141826;transition:background .1s}
+    tbody tr:hover{background:#12151f}
+    tr.hidden{display:none}
+    td{padding:9px 11px;vertical-align:top}
+
+    /* TIER BADGE */
+    .tb{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:5px;font-weight:800;font-size:11px}
+    .tb-1{background:#451a0320;color:#fcd34d;border:1px solid #d9770640}
+    .tb-2{background:#3b0764;color:#c4b5fd;border:1px solid #7c3aed60}
+    .tb-3{background:#1e3a8a30;color:#93c5fd;border:1px solid #3b82f660}
+    .tb-4{background:#052e1620;color:#6ee7b7;border:1px solid #10b98150}
+    .tb-5{background:#1f293720;color:#6b7280;border:1px solid #37415160}
+
+    /* ACCOUNT */
+    .aname{font-weight:600;color:#f1f5f9;font-size:13px}
+    .sf-link{color:#5c6ac4;text-decoration:none;font-size:10px;display:inline-block;margin-top:3px}
+    .sf-link:hover{text-decoration:underline}
+    .pri-badge{display:inline-block;font-size:10px;padding:1px 5px;border-radius:3px;font-weight:600;margin-top:3px}
+    .pri-High{background:#14532d20;color:#4ade80;border:1px solid #4ade8030}
+    .pri-Medium{background:#78350f20;color:#fbbf24;border:1px solid #fbbf2430}
+    .pri-Low{background:#1f293720;color:#6b7280;border:1px solid #37415140}
+
+    /* WEBSITE */
+    .web{color:#38bdf8;text-decoration:none;font-size:12px}
+    .web:hover{text-decoration:underline}
+
+    /* REVENUE */
+    .rev{font-weight:600;color:#f1f5f9;white-space:nowrap}
+    .rev-sub{font-size:10px;color:#4b5e7a;margin-top:2px}
+
+    /* SCORES */
+    .scores{display:flex;flex-direction:column;gap:3px}
+    .sc{display:inline-flex;align-items:center;gap:3px;font-size:10px;padding:2px 5px;border-radius:3px;white-space:nowrap}
+    .sc-l{color:#4b5e7a}
+    .sc-4{background:#052e1620;color:#4ade80}
+    .sc-3{background:#451a0320;color:#fbbf24}
+    .sc-2{background:#431a0320;color:#fb923c}
+    .sc-1{background:#1f293720;color:#f87171}
+
+    /* PLATFORM */
+    .plat{color:#94a3b8;font-size:11px}
+    .pos-tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:3px;margin-top:3px;font-weight:600}
+    .pos-Square{background:#6d28d920;color:#c4b5fd;border:1px solid #7c3aed40}
+    .pos-Lightspeed{background:#7f1d1d20;color:#fca5a5;border:1px solid #ef444440}
+    .pos-none{color:#374151;font-size:10px}
+
+    /* CONTACT */
+    .cn{font-weight:600;color:#e2e8f0;font-size:12px}
+    .ct{font-size:10px;color:#64748b;margin-top:1px}
+    .nc{color:#374151;font-style:italic;font-size:11px}
+    .tel{color:#4ade80;text-decoration:none;font-size:12px;display:block;margin-top:2px}
+    .tel:hover{text-decoration:underline}
+    .eml{color:#60a5fa;text-decoration:none;font-size:11px;display:block}
+    .eml:hover{text-decoration:underline}
+    .nodash{color:#374151}
+
+    /* ANGLE */
+    .angle{font-size:11px;color:#7c8da8;line-height:1.55;max-width:220px}
+    .angle strong{color:#94a3b8}
+
+    /* STATUS */
+    .ss{background:#12151f;border:1px solid #1e2535;color:#e2e8f0;padding:5px 8px;border-radius:5px;font-size:11px;cursor:pointer;outline:none;width:120px;transition:all .15s}
+    .ss:focus{border-color:#5c6ac4}
+    .s-not-started{color:#6b7280}
+    .s-called{color:#60a5fa;background:#1e293b;border-color:#3b82f640}
+    .s-emailed{color:#c084fc;background:#1e1b2e;border-color:#7c3aed40}
+    .s-callback{color:#fbbf24;background:#1c1a14;border-color:#d9770640}
+    .s-done{color:#4ade80;background:#0f1e14;border-color:#16a34a40}
+
+    .nores{text-align:center;padding:60px;color:#374151;font-size:14px}
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>Weekly Outreach Dashboard</h1>
+    <p id="dashDate"></p>
+  </div>
+  <span class="shopify-pill">AMER RETAIL</span>
+</div>
+
+<div class="stats" id="statsBar"></div>
+
+<div class="controls">
+  <input class="search" id="searchInput" type="text" placeholder="Search accounts, contacts, platforms, cities...">
+  <div class="filters">
+    <button class="fb on" onclick="setFilter('all')">ALL</button>
+    <button class="fb t1" onclick="setFilter(1)">T1</button>
+    <button class="fb t2" onclick="setFilter(2)">T2</button>
+    <button class="fb t3" onclick="setFilter(3)">T3</button>
+    <button class="fb t4" onclick="setFilter(4)">T4</button>
+    <button class="fb t5" onclick="setFilter(5)">T5</button>
+  </div>
+  <button class="reset-btn" onclick="resetAll()">Reset All Status</button>
+</div>
+
+<div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th onclick="sort('tier')">Tier</th>
+        <th onclick="sort('name')">Account</th>
+        <th>Website</th>
+        <th onclick="sort('industry')">Industry</th>
+        <th onclick="sort('revenue')">Revenue</th>
+        <th onclick="sort('locations')">Locs</th>
+        <th>Platform / POS</th>
+        <th>Scores</th>
+        <th>Contact</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Outbound Angle</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <div class="nores" id="noRes" style="display:none">No accounts match your search or filter.</div>
+</div>
+
+<script>
+const SK = 'sfy-ordb-';
+const accounts = [
+  {
+    id:'0018V000030zeb3QAA', name:'WOOFUR', domain:'woofur.ca', tier:3,
+    industry:'Animals & Pet Supplies', city:'Markham, CA',
+    revenue:5539671, offline:245164, locations:3,
+    platform:'Shopify Basic/Adv', pos:null,
+    d2c:3, retail:4, rp:'High',
+    contacts:[],
+    angle:'<strong>Already on Shopify ecomm</strong> — natural POS upsell to unify in-store + online inventory across all 3 pet care centers. No extra migration needed.'
+  },
+  {
+    id:'0018V00002kYIusQAG', name:'Cake Life Bake Shop', domain:'cakelifebakeshop.com', tier:5,
+    industry:'Food & Beverage', city:'Philadelphia, US',
+    revenue:4959000, offline:1746286, locations:3,
+    platform:'Squarespace', pos:'Square',
+    d2c:3, retail:3, rp:'Low',
+    contacts:[
+      {n:'Brian Clores',t:'Chief Operating Officer',e:'brian@cakelifebakeshop.com',p:'(215) 268-7343'},
+      {n:'Lily Fischer',t:'Chef & Co-Owner',e:'lily@cakelifebakeshop.com',p:null}
+    ],
+    angle:'<strong>Square + Squarespace = fragmented ops.</strong> Shopify consolidates online orders, catering checkout, and in-store POS under one roof.'
+  },
+  {
+    id:'001OG000017Y92eYAC', name:'BJ Discount', domain:'bjdiscount.com', tier:5,
+    industry:'Home & Plumbing', city:'Garden Grove, US',
+    revenue:4936082, offline:1870819, locations:1,
+    platform:'Shopify Basic/Adv', pos:null,
+    d2c:3, retail:4, rp:null,
+    contacts:[],
+    angle:'<strong>Already on Shopify for ecomm</strong> since 1963. POS upsell to unify contractor + consumer walk-in sales — minimal pitch needed.'
+  },
+  {
+    id:'0018V00002qyrmbQAA', name:'Mimosa Nursery', domain:'mimosala.com', tier:3,
+    industry:'Home Decor / Garden', city:'Los Angeles, US',
+    revenue:4897000, offline:1152961, locations:3,
+    platform:'Wix', pos:null,
+    d2c:3, retail:4, rp:'High',
+    contacts:[],
+    angle:'<strong>3-location LA nursery on Wix</strong> with no POS. High foot-traffic, seasonal peaks — Shopify POS + unified inventory across all locations is a clean win.'
+  },
+  {
+    id:'0018V00002ebqKDQAY', name:'Windward Boats', domain:'windwardboats.com', tier:5,
+    industry:'Vehicles & Marine', city:'Kailua, HI',
+    revenue:4794000, offline:780875, locations:3,
+    platform:'Other', pos:null,
+    d2c:3, retail:4, rp:null,
+    contacts:[
+      {n:"Geoff Stevens",t:"General Manager",e:"gstevens@windwardboats.com",p:"(808) 380-5865"},
+      {n:"Kalei Kimhan",t:"Manager, Business",e:"kalei@windwardboats.com",p:"(808) 380-5852"}
+    ],
+    angle:"<strong>Hawaii's largest boat dealer</strong>, 3 locations, no listed ecomm stack. GM contact in SF — modernize their entire retail + parts/accessories operation."
+  },
+  {
+    id:'0018V00002kYI31QAG', name:'JD Becker', domain:'jdbeckerstores.com', tier:3,
+    industry:'Apparel & Accessories', city:'Louisville, US',
+    revenue:4781000, offline:1506535, locations:3,
+    platform:'Lightspeed', pos:'Lightspeed',
+    d2c:3, retail:4, rp:'High',
+    contacts:[
+      {n:"Amy Runion",t:"Store Manager",e:"contact@jdbeckerstores.com",p:"(502) 493-7077"}
+    ],
+    angle:'<strong>Lightspeed displacement.</strong> UK + UofL collegiate merch — Shopify wins on social commerce integration, lower CC rates, and better omnichannel story.'
+  },
+  {
+    id:'0018V00002kYE4JQAW', name:'Roger Roessler Wines', domain:'rogerroesslerwines.com', tier:4,
+    industry:'Winery / F&B', city:'Sonoma, US',
+    revenue:4746000, offline:420931, locations:3,
+    platform:'WooCommerce', pos:null,
+    d2c:3, retail:3, rp:'High',
+    contacts:[],
+    angle:'<strong>Sonoma winery on WooCommerce</strong> with tasting room open daily. Shopify powers DTC wine club + tasting room POS in one admin — zero platform split.'
+  },
+  {
+    id:'0018V00002kYIxDQAW', name:'Papillon Intl. Bakery', domain:'papillonbakery.com', tier:3,
+    industry:'Food & Beverage', city:'Glendale, US',
+    revenue:4743000, offline:463883, locations:3,
+    platform:'Custom Build', pos:null,
+    d2c:3, retail:4, rp:'High',
+    contacts:[
+      {n:"Elda Madatyan",t:"Chief Executive Officer",e:"elda@papillonbakery.com",p:null}
+    ],
+    angle:'<strong>CEO contact in SF.</strong> Multi-location Armenian bakery in LA on a custom site — clean pitch: full Shopify migration (web + POS) across all 3 LA locations.'
+  },
+  {
+    id:'0018V00002kY5E4QAK', name:'Xact Supply', domain:'xactsupply.com', tier:2,
+    industry:'Office & Print Supplies', city:'Tampa, US',
+    revenue:4719000, offline:918092, locations:3,
+    platform:'WooCommerce', pos:null,
+    d2c:4, retail:4, rp:'Low',
+    contacts:[
+      {n:"Xact Keaton",t:"President",e:null,p:"(813) 237-3368"}
+    ],
+    angle:'<strong>4/4 D2C + 4/4 Retail — best fit scores on this list.</strong> WooCommerce → full Shopify migration: unified inventory, POS, and online store in one system. President contact.'
+  },
+  {
+    id:'0018V00002d0IDIQA2', name:"Freda's Originals Inc", domain:'fredas.com', tier:5,
+    industry:'Fashion / Apparel', city:'Toronto, CA',
+    revenue:4701000, offline:758988, locations:3,
+    platform:'WooCommerce', pos:null,
+    d2c:3, retail:4, rp:null,
+    contacts:[
+      {n:"Freda Iordanous",t:"Vice President",e:"freda@fredas.com",p:"(416) 703-0304"},
+      {n:"Elaine Iordanous",t:"Creative Director",e:"elaine@fredas.com",p:"(905) 513-7200"}
+    ],
+    angle:'<strong>Toronto fashion boutique on WooCommerce.</strong> VP + Creative Director contacts (family-run) — Shopify connects online + in-store POS, better fits their brand vision.'
+  },
+  {
+    id:'001OG000017Y3ooYAC', name:'Saginaw Surplus', domain:'saginawsurplus.com', tier:4,
+    industry:'Construction & Doors', city:'Haltom City, TX',
+    revenue:4696087, offline:259224, locations:1,
+    platform:'OpenCart', pos:null,
+    d2c:3, retail:3, rp:'High',
+    contacts:[
+      {n:"Corey Zackery",t:"Regional Sales Manager",e:"corey@saginawsurplus.com",p:"(713) 904-4033"}
+    ],
+    angle:'<strong>DFW discount door supplier on OpenCart</strong> — platform is outdated. Shopify modernizes their ecomm + adds POS for their large showroom (30-70% discount door inventory).'
+  },
+  {
+    id:'0018V00002kYIJGQA4', name:'Aquarium Illusions', domain:'aquariumillusions.com', tier:3,
+    industry:'Animals & Pet Supplies', city:'Edmonton, CA',
+    revenue:4643000, offline:1541425, locations:3,
+    platform:'Lightspeed', pos:'Lightspeed',
+    d2c:3, retail:4, rp:'High',
+    contacts:[
+      {n:"Randy Cameron",t:"Business Owner",e:"randy@aquariumillusions.com",p:"(780) 483-7027"},
+      {n:"Ron Thompson",t:"General Manager",e:"ron@aquariumillusions.com",p:"(780) 483-7027"}
+    ],
+    angle:'<strong>Lightspeed displacement.</strong> Specialty aquarium shop since 1996 with loyal base. Owner + GM contacts — Shopify POS + online store eliminates dual-platform complexity.'
+  },
+  {
+    id:'0018V00002czOynQAE', name:'Six Six Apparel', domain:'sixsixapparel.com', tier:4,
+    industry:'Custom Apparel & Print', city:'Brownsburg, US',
+    revenue:4620000, offline:797916, locations:3,
+    platform:'Squarespace', pos:null,
+    d2c:3, retail:3, rp:'Medium',
+    contacts:[
+      {n:"Aaron Swearingen",t:"Owner",e:"aaron@sixsixgraphics.com",p:"(317) 858-5211"}
+    ],
+    angle:'<strong>Custom screen printing shop + retail storefront</strong> on Squarespace. Owner contact — Shopify handles custom order intake, in-store POS, and online merch in one system.'
+  },
+  {
+    id:'0018V00002kY2gTQAS', name:'Tomcas Work Safety Shoes', domain:'tomcaspr.com', tier:5,
+    industry:'Apparel & Safety', city:'Carolina, PR',
+    revenue:4598000, offline:660709, locations:3,
+    platform:'WooCommerce', pos:null,
+    d2c:3, retail:4, rp:null,
+    contacts:[
+      {n:"Angel Castro",t:"Small Business Owner",e:"angel.castro@tomcaspr.com",p:"(787) 701-9568"}
+    ],
+    angle:'<strong>Puerto Rico work safety footwear, 3 locations on WooCommerce.</strong> Owner contact — Shopify POS + ecomm migration with clean multi-location inventory management.'
+  },
+  {
+    id:'0018V00002kY706QAC', name:'Etiqueta Negra', domain:'etiquetanegra.us', tier:5,
+    industry:'Luxury Fashion', city:'Miami, US',
+    revenue:4553000, offline:2157395, locations:15,
+    platform:'Other', pos:null,
+    d2c:3, retail:4, rp:'Low',
+    contacts:[
+      {n:"Sebastian Auletta",t:"General Manager",e:"sebastian@etiquetanegra.us",p:"(305) 961-1674"}
+    ],
+    angle:'<strong>15 locations — biggest multi-store deal on this list.</strong> Latin American luxury fashion brand in Miami. GM contact — full Shopify platform migration from LATAM footprint.'
+  },
+  {
+    id:'0018V00002kYEvFQAW', name:'Zugibe Vineyards', domain:'zugibevineyards.com', tier:3,
+    industry:'Winery / F&B', city:'Geneva, NY',
+    revenue:4502000, offline:401557, locations:3,
+    platform:'WooCommerce', pos:null,
+    d2c:3, retail:4, rp:'High',
+    contacts:[
+      {n:"Brendan Zugibe",t:"Owner / Winemaker",e:"brendan@zugibevineyards.com",p:null}
+    ],
+    angle:'<strong>Finger Lakes winery on WooCommerce</strong>, tasting room open daily. Owner contact — Shopify unifies DTC wine club shipping + tasting room POS in one clean admin.'
+  },
+  {
+    id:'0018V00002sPI0LQAW', name:'BrainyZoo Toys', domain:'brainyzootoys.com', tier:3,
+    industry:'Specialty Toys', city:'Folsom, US',
+    revenue:4482000, offline:1393159, locations:3,
+    platform:'Lightspeed', pos:'Lightspeed',
+    d2c:3, retail:4, rp:'High',
+    contacts:[
+      {n:"Marlene Gabris",t:"Owner",e:"marlene@brainyzootoys.com",p:null}
+    ],
+    angle:'<strong>Lightspeed displacement.</strong> Family toy store since 1982, premium mall + boutique locations. Owner contact — Shopify POS + ecomm tells a better omnichannel story.'
+  },
+  {
+    id:'0018V00002e9YGnQAM', name:'Clikstore', domain:'clikstore.com', tier:2,
+    industry:'Tech & Electronics', city:'Mexico City, MX',
+    revenue:4448000, offline:3035315, locations:8,
+    platform:'VTEX', pos:null,
+    d2c:4, retail:4, rp:'Low',
+    contacts:[
+      {n:"Alejandra Alvarez",t:"Coordinadora ecommerce",e:"alejandra.perez@clikstore.com",p:"+52 55 6788 9725"}
+    ],
+    angle:'<strong>4/4 D2C + 4/4 Retail, 8 locations on VTEX</strong> and expanding fast. Potential anchor account — full Shopify multi-store migration. Start with ecomm contact, escalate.'
+  },
+  {
+    id:'0018V00002kYFqUQAW', name:'D&D Logowear', domain:'ddlogowear.com', tier:4,
+    industry:'Custom Apparel / Print', city:'Rocklin, US',
+    revenue:4414000, offline:886338, locations:3,
+    platform:'Custom Build', pos:null,
+    d2c:3, retail:3, rp:'High',
+    contacts:[
+      {n:"Debi Drury",t:"Founder & Owner",e:"debi@ddlogowear.com",p:"(916) 899-8310"}
+    ],
+    angle:'<strong>Founder contact, custom-built site.</strong> Custom embroidery boutique in Rocklin — Shopify replaces clunky custom build with modern storefront + adds in-store POS for walk-ins.'
+  },
+  {
+    id:'0018V00002lHYJvQAO', name:'King Safe And Lock', domain:'kingsafeandlock.com', tier:4,
+    industry:'Security & Locksmiths', city:'Houston, US',
+    revenue:4359000, offline:888689, locations:3,
+    platform:'WooCommerce', pos:null,
+    d2c:3, retail:3, rp:'Medium',
+    contacts:[],
+    angle:'<strong>Houston safe showroom est. 1970 on WooCommerce</strong>, 300+ safes in stock. No contact in SF — source decision maker first, then pitch POS + inventory management.'
+  }
+];
+
+let activeFilter = 'all';
+let sortCol = 'tier';
+let sortDir = 'asc';
+
+function gs(id){ return localStorage.getItem(SK+id)||'not-started'; }
+function ss(id,v){ localStorage.setItem(SK+id,v); renderStats(); }
+
+function fmtRev(n){
+  if(!n) return '—';
+  if(n>=1000000) return '$'+(n/1000000).toFixed(1)+'M';
+  return '$'+Math.round(n/1000)+'K';
+}
+function esc(s){ if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function sfUrl(id){ return 'https://shopify.lightning.force.com/lightning/r/Account/'+id+'/view'; }
+
+function buildRow(a){
+  const status = gs(a.id);
+  const dt = ['owner','founder','president','ceo','coo','general manager','vice president'];
+  let pc = a.contacts.find(c=> c.t && dt.some(d=> c.t.toLowerCase().includes(d))) || a.contacts[0];
+
+  const contHtml = pc
+    ? `<div class="cn">${esc(pc.n)}</div><div class="ct">${esc(pc.t)}</div>`
+    : `<div class="nc">No contact on file</div>`;
+
+  const phoneHtml = pc?.p
+    ? `<a class="tel" href="tel:${pc.p.replace(/\D/g,'')}">${esc(pc.p)}</a>`
+    : `<span class="nodash">—</span>`;
+
+  const emailHtml = pc?.e
+    ? `<a class="eml" href="mailto:${esc(pc.e)}">${esc(pc.e)}</a>`
+    : `<span class="nodash">—</span>`;
+
+  const posHtml = a.pos
+    ? `<span class="pos-tag pos-${a.pos}">${esc(a.pos)}</span>`
+    : `<span class="pos-none">No POS on file</span>`;
+
+  const priHtml = a.rp
+    ? `<span class="pri-badge pri-${a.rp}">${a.rp}</span>`
+    : '';
+
+  const sopts = ['not-started','called','emailed','callback','done'];
+  const slbls = {'not-started':'Not Started','called':'Called','emailed':'Emailed','callback':'Callback','done':'Done'};
+  const optHtml = sopts.map(s=>`<option value="${s}"${status===s?' selected':''}>${slbls[s]}</option>`).join('');
+
+  const searchStr = [a.name,a.domain,a.industry,a.city,a.platform,a.pos||'',pc?.n||'',pc?.t||'',pc?.e||''].join(' ').toLowerCase();
+
+  return `<tr data-id="${a.id}" data-tier="${a.tier}" data-search="${esc(searchStr)}">
+    <td><span class="tb tb-${a.tier}">T${a.tier}</span></td>
+    <td>
+      <div class="aname">${esc(a.name)}</div>
+      <a class="sf-link" href="${sfUrl(a.id)}" target="_blank">↗ Salesforce</a><br>
+      ${priHtml}
+    </td>
+    <td><a class="web" href="https://${a.domain}" target="_blank">${esc(a.domain)}</a></td>
+    <td style="color:#7c8da8;font-size:11px">${esc(a.industry)}<br><span style="color:#4b5e7a">${esc(a.city)}</span></td>
+    <td>
+      <div class="rev">${fmtRev(a.revenue)}</div>
+      <div class="rev-sub">In-store ~${fmtRev(a.offline)}</div>
+    </td>
+    <td style="text-align:center;font-weight:700;color:#e2e8f0">${a.locations}</td>
+    <td>
+      <div class="plat">${esc(a.platform)}</div>
+      ${posHtml}
+    </td>
+    <td>
+      <div class="scores">
+        <span class="sc sc-${a.d2c}"><span class="sc-l">D2C</span> ${a.d2c}/4</span>
+        <span class="sc sc-${a.retail}"><span class="sc-l">POS</span> ${a.retail}/4</span>
+      </div>
+    </td>
+    <td>${contHtml}</td>
+    <td>${phoneHtml}</td>
+    <td>${emailHtml}</td>
+    <td><div class="angle">${a.angle}</div></td>
+    <td>
+      <select class="ss s-${status}" onchange="onStatus('${a.id}',this)">
+        ${optHtml}
+      </select>
+    </td>
+  </tr>`;
+}
+
+function onStatus(id, el){
+  ss(id, el.value);
+  el.className = 'ss s-'+el.value;
+}
+
+function renderTable(){
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const sorted = [...accounts].sort((a,b)=>{
+    let av=a[sortCol], bv=b[sortCol];
+    if(av==null) av = sortDir==='asc'?Infinity:'';
+    if(bv==null) bv = sortDir==='asc'?Infinity:'';
+    if(typeof av==='string') av=av.toLowerCase();
+    if(typeof bv==='string') bv=bv.toLowerCase();
+    if(av<bv) return sortDir==='asc'?-1:1;
+    if(av>bv) return sortDir==='asc'?1:-1;
+    return 0;
+  });
+
+  document.getElementById('tbody').innerHTML = sorted.map(buildRow).join('');
+
+  let visible=0;
+  document.querySelectorAll('#tbody tr').forEach(row=>{
+    const tm = activeFilter==='all' || parseInt(row.dataset.tier)===activeFilter;
+    const sm = !q || row.dataset.search.includes(q);
+    if(tm&&sm){ row.classList.remove('hidden'); visible++; }
+    else row.classList.add('hidden');
+  });
+
+  document.getElementById('noRes').style.display = visible===0?'block':'none';
+  renderStats();
+}
+
+function renderStats(){
+  const sc={'not-started':0,'called':0,'emailed':0,'callback':0,'done':0};
+  const tc={1:0,2:0,3:0,4:0,5:0};
+  accounts.forEach(a=>{ sc[gs(a.id)]++; tc[a.tier]++; });
+  document.getElementById('statsBar').innerHTML=`
+    <span class="stat"><span class="stat-label">Total</span><span class="stat-val">${accounts.length}</span></span>
+    <span class="stat-sep">|</span>
+    <span class="stat"><span style="color:#fcd34d">T1</span><span class="stat-val">${tc[1]}</span></span>
+    <span class="stat"><span style="color:#c4b5fd">T2</span><span class="stat-val">${tc[2]}</span></span>
+    <span class="stat"><span style="color:#93c5fd">T3</span><span class="stat-val">${tc[3]}</span></span>
+    <span class="stat"><span style="color:#6ee7b7">T4</span><span class="stat-val">${tc[4]}</span></span>
+    <span class="stat"><span style="color:#6b7280">T5</span><span class="stat-val">${tc[5]}</span></span>
+    <span class="stat-sep">|</span>
+    <span class="stat"><span class="stat-label">Not Started</span><span class="stat-val" style="color:#6b7280">${sc['not-started']}</span></span>
+    <span class="stat"><span class="stat-label">Called</span><span class="stat-val" style="color:#60a5fa">${sc['called']}</span></span>
+    <span class="stat"><span class="stat-label">Emailed</span><span class="stat-val" style="color:#c084fc">${sc['emailed']}</span></span>
+    <span class="stat"><span class="stat-label">Callback</span><span class="stat-val" style="color:#fbbf24">${sc['callback']}</span></span>
+    <span class="stat"><span class="stat-label">Done</span><span class="stat-val" style="color:#4ade80">${sc['done']}</span></span>
+  `;
+}
+
+function setFilter(f){
+  activeFilter=f;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  if(f==='all') document.querySelectorAll('.fb')[0].classList.add('on');
+  else document.querySelectorAll('.fb')[f].classList.add('on');
+  renderTable();
+}
+
+function sort(col){
+  if(sortCol===col) sortDir=sortDir==='asc'?'desc':'asc';
+  else{ sortCol=col; sortDir=col==='revenue'||col==='locations'?'desc':'asc'; }
+  document.querySelectorAll('thead th').forEach(th=>th.classList.remove('sa','sd'));
+  renderTable();
+}
+
+function resetAll(){
+  if(!confirm('Reset all outreach status to Not Started?')) return;
+  accounts.forEach(a=>localStorage.removeItem(SK+a.id));
+  renderTable();
+}
+
+document.getElementById('searchInput').addEventListener('input', renderTable);
+document.getElementById('dashDate').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+renderTable();
+</script>
+</body>
+</html>
